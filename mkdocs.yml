@@ -1,0 +1,69 @@
+site_name: C037 Seguretat en sistemes, xarxes i serveis
+site_description: Teoria del mòdul C037 (MP21) Seguretat en sistemes, xarxes i serveis – CFGS ASIX perfil ciberseguretat, 2n curs
+site_author: Diego González
+site_url: https://diegogonzalez48.github.io/C037-Seguretat-sistemes-xarxes-serveis/
+repo_url: https://github.com/diegogonzalez48/C037-Seguretat-sistemes-xarxes-serveis
+repo_name: C037-Seguretat-sistemes-xarxes-serveis
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  language: ca
+  # Fonts del sistema: el navegador no contacta amb Google Fonts.
+  font: false
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Mode fosc
+    - scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clar
+nav:
+  - Inici: index.md
+  - Laboratori i registre de bastionatge: laboratori.md
+  - "RA2 · Serveis de xarxa":
+      - "A1 · Fonaments, autenticació i PKI": a1-fonaments.md
+      - "A3 · DNS i servidor web": a3-dns-web.md
+      - "A7 · Transferència de fitxers i correu": a7-ftp-correu.md
+      - "A8 · VoIP i pla de bastionatge": a8-voip-pla.md
+  - "RA1 · Mòbils i IoT":
+      - "A2 · Dispositius mòbils i IoT": a2-mobils-iot.md
+  - "RA3 · Seguretat web":
+      - "A5 · Aplicacions web": a5-web.md
+  - "RA4 · Canals i encaminament":
+      - "A4 · Commutador, 802.1X i Wi-Fi": a4-commutador-wifi.md
+      - "A6 · Encaminament, perímetre i VPN": a6-perimetre-vpn.md
+  - Bibliografia i certificacions: bibliografia.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
