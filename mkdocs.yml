@@ -35,19 +35,22 @@ theme:
         name: Mode clar
 nav:
   - Inici: index.md
-  - Laboratori i registre de bastionatge: laboratori.md
-  - "RA2 · Serveis de xarxa":
-      - "A1 · Fonaments, autenticació i PKI": a1-fonaments.md
-      - "A3 · DNS i servidor web": a3-dns-web.md
-      - "A7 · Transferència de fitxers i correu": a7-ftp-correu.md
-      - "A8 · VoIP i pla de bastionatge": a8-voip-pla.md
-  - "RA1 · Mòbils i IoT":
-      - "A2 · Dispositius mòbils i IoT": a2-mobils-iot.md
-  - "RA3 · Seguretat web":
-      - "A5 · Aplicacions web": a5-web.md
-  - "RA4 · Canals i encaminament":
-      - "A4 · Commutador, 802.1X i Wi-Fi": a4-commutador-wifi.md
-      - "A6 · Encaminament, perímetre i VPN": a6-perimetre-vpn.md
+  - Teoria del currículum:
+      - teoria/index.md
+      - "1. Dispositius mòbils i IoT": teoria/1-mobils-iot.md
+      - "2. Serveis de xarxa": teoria/2-serveis.md
+      - "3. Seguretat web": teoria/3-seguretat-web.md
+      - "4. Canals i enrutament": teoria/4-canals-enrutament.md
+  - Guia del laboratori:
+      - Laboratori i registre de bastionatge: laboratori.md
+      - "RA2 · A1 · Fonaments, autenticació i PKI": a1-fonaments.md
+      - "RA1 · A2 · Dispositius mòbils i IoT": a2-mobils-iot.md
+      - "RA2 · A3 · DNS i servidor web": a3-dns-web.md
+      - "RA4 · A4 · Commutador, 802.1X i Wi-Fi": a4-commutador-wifi.md
+      - "RA3 · A5 · Aplicacions web": a5-web.md
+      - "RA4 · A6 · Encaminament, perímetre i VPN": a6-perimetre-vpn.md
+      - "RA2 · A7 · Transferència de fitxers i correu": a7-ftp-correu.md
+      - "RA2 · A8 · VoIP i pla de bastionatge": a8-voip-pla.md
   - Bibliografia i certificacions: bibliografia.md
 markdown_extensions:
   - admonition
