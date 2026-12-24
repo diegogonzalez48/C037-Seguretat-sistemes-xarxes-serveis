@@ -103,6 +103,7 @@ CA arrel (fora de línia, 10 anys)
 ```bash
 # Amb step-ca (alternativa: easy-rsa)
 step ca init --name "Empresa Lab CA" --dns ca.empresa.lab --address :443 --provisioner admin
+step ca provisioner update admin --x509-max-dur=8760h     # per defecte, 24 h; reinicia step-ca després
 step ca certificate www.empresa.lab www.crt www.key --san www.empresa.lab --not-after 8760h
 openssl x509 -in www.crt -noout -subject -issuer -dates -ext subjectAltName
 step ca revoke --cert www.crt --key www.key     # revocació

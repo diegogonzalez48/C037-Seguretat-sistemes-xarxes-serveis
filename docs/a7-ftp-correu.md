@@ -17,7 +17,7 @@
 | SFTP (sobre SSH) | Sí | 22 | Un sol port; recomanat si no cal compatibilitat amb FTP |
 
 ```text
-# /etc/vsftpd/vsftpd.conf
+# /etc/vsftpd/vsftpd.conf (AlmaLinux) o /etc/vsftpd.conf (Ubuntu)
 anonymous_enable=NO
 local_enable=YES
 write_enable=YES
@@ -26,6 +26,7 @@ allow_writeable_chroot=NO
 ssl_enable=YES
 force_local_logins_ssl=YES
 force_local_data_ssl=YES
+# A Ubuntu l'opció es diu ssl_tlsv12: amb l'altre nom, vsftpd no arrenca
 ssl_tlsv1_2=YES
 rsa_cert_file=/etc/pki/tls/certs/ftp.crt
 rsa_private_key_file=/etc/pki/tls/private/ftp.key

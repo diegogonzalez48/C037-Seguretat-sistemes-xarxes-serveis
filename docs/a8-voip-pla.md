@@ -30,7 +30,7 @@ cert_file = /etc/asterisk/keys/pbx.crt
 priv_key_file = /etc/asterisk/keys/pbx.key
 method = tlsv1_2
 
-[acl-veu]
+[acl-veu]                                  ; s'aplica a totes les peticions SIP
 type = acl
 deny = 0.0.0.0/0.0.0.0
 permit = 10.10.50.0/255.255.255.0          ; només la VLAN de veu
@@ -40,15 +40,20 @@ type = endpoint
 transport = transport-tls
 media_encryption = sdes                     ; SRTP
 context = interns                           ; sense sortida internacional
+disallow = all
+allow = alaw
 auth = 1001-auth
 aors = 1001
-acl = acl-veu
 
 [1001-auth]
 type = auth
 auth_type = userpass
 username = 1001
 password = <contrasenya llarga i única>
+
+[1001]                                     ; on es registra el telèfon
+type = aor
+max_contacts = 1
 ```
 
 ```ini
