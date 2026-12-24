@@ -159,7 +159,7 @@ Una altra web fa que el teu navegador enviï una petició amb la teva galeta. Es
 
 - Es desen amb una funció **lenta i amb sal**: **Argon2id**, scrypt o bcrypt. Mai xifrades ni amb SHA-256 sol.
 - La **sal** fa que dues contrasenyes iguals donin resums diferents.
-- Longitud abans que complexitat; comparar amb llistes de contrasenyes filtrades (NIST SP 800-63B).
+- Longitud abans que complexitat: mínim de **15 caràcters** si és l'únic factor i de 8 si hi ha MFA. Comparar amb llistes de contrasenyes filtrades i no obligar a canviar-les cada cert temps, només si hi ha indicis de compromís (NIST SP 800-63B-4, 2025).
 - Mateix missatge si falla l'usuari o la contrasenya.
 - Límit d'intents, i MFA o claus d'accés.
 
@@ -263,7 +263,7 @@ Un informe ha de servir a dues persones: qui **decideix** i qui **corregeix**.
 | --- | --- |
 | Títol | Un client pot veure factures d'altres clients |
 | Categoria | A01 Control d'accés trencat (CWE-639) |
-| Gravetat | Alta, amb el vector CVSS |
+| Gravetat | CVSS 3.1: 6,5 (`AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N`). **Prioritat: alta**, perquè afecta dades personals de tothom |
 | On | `GET /factura?id=` |
 | Evidència | Dues peticions amb comptes de prova, dades tapades |
 | Impacte | Exposició de dades personals de tots els clients |
@@ -288,6 +288,175 @@ Un **origen** és protocol, nom i port. Una pàgina no pot llegir respostes d'un
 ### SSRF
 
 El **Server-Side Request Forgery** fa que el **servidor** demani una adreça triada per l'atacant, normalment interna. Solució: llista de destinacions permeses, bloqueig d'adreces privades i segmentació de la xarxa.
+
+## Aprofundiment
+
+### La mateixa consulta, dues maneres
+
+Una taula amb tres usuaris i dues entrades: `pau` i `' OR '1'='1`. Resultats reals d'un petit programa de prova:
+
+```text
+SELECT id,nom,rol FROM usuaris WHERE nom = 'pau'
+  concatenada    : [(2, 'pau', 'client')]
+  parametritzada : [(2, 'pau', 'client')]
+
+SELECT id,nom,rol FROM usuaris WHERE nom = '' OR '1'='1'
+  concatenada    : [(1, 'anna', 'admin'), (2, 'pau', 'client'), (3, 'berta', 'client')]
+  parametritzada : []
+```
+
+Amb la consulta concatenada, l'entrada ha **canviat la pregunta**: ara la condició és certa per a totes les files. Amb la parametritzada, la base ha buscat algú que es digués literalment `' OR '1'='1`, i no n'hi ha cap.
+
+La mateixa fallada apareix sense cap atac: el client **O'Brien** provoca `syntax error`. Un error amb un cognom amb apòstrof és un indici d'injecció que surt a les incidències de suport.
+
+Hi ha una cosa que no es pot parametritzar: els **noms** de taules i columnes (per exemple, «ordena per…»). Allà es fa servir una llista tancada: `if ($ordre in ['nom','data'])`.
+
+### Comprovar un camí de fitxer
+
+L'aplicació serveix fitxers de `/srv/app/fitxers`. Es resol el camí complet i es mira si encara és a dins:
+
+| Entrada | Camí resolt | A dins? |
+| --- | --- | --- |
+| `manual.pdf` | `/srv/app/fitxers/manual.pdf` | Sí |
+| `../config.php` | `/srv/app/config.php` | **No** |
+| `/etc/hostname` | `/etc/hostname` | **No** |
+| `..%2fconfig.php` | `/srv/app/fitxers/..%2fconfig.php` | Sí, però… |
+
+L'última fila és la lliçó: si **una altra capa descodifica** `%2f` després de la comprovació, el control se salta. Regla: primer es descodifica, després es comprova, i no es torna a tocar. La solució més robusta és no acceptar noms: l'usuari demana el document **27** i el servidor en busca el camí.
+
+### XSS: codificar segons el lloc
+
+El text `<script>alert(1)</script>` escrit a la pàgina, codificat:
+
+```text
+&lt;script&gt;alert(1)&lt;/script&gt;
+```
+
+El navegador **mostra** el text i no l'executa. Però cada lloc necessita la seva codificació:
+
+| Lloc | Risc | Codificació |
+| --- | --- | --- |
+| Entre etiquetes HTML | `<script>` | Entitats HTML |
+| Dins d'un atribut | `" onmouseover="…` | Entitats, i **sempre amb cometes** |
+| Dins de JavaScript | Tancar la cadena | JSON, millor en un atribut `data-` |
+| A un enllaç | `javascript:…` | Comprovar que comença per `https:` |
+
+Els motors de plantilles moderns ho fan sols; el perill és a les funcions que ho **desactiven** (`|safe`, `innerHTML`, `dangerouslySetInnerHTML`). Són el primer que es busca en una revisió de codi.
+
+### Per què la funció de resum importa
+
+Mesurat en un sol fil del mateix ordinador:
+
+| Funció | Temps per contrasenya | Intents per segon |
+| --- | --- | --- |
+| SHA-256 | 0,4 microsegons | 2 600 000 |
+| Argon2id (19 MiB, 2 passades) | 24 mil·lisegons | 41 |
+
+Argon2id és unes **63 000 vegades** més lent. Per a l'usuari, 24 ms no es noten; per a qui ha robat la base, ho canvien tot. Una targeta gràfica multiplica molt SHA-256 i poc Argon2id, perquè cada intent necessita memòria. Temps màxim per provar-ho **tot**, suposant 10 000 milions d'intents per segon amb una funció ràpida i 1 000 amb una de lenta:
+
+| Contrasenya aleatòria | Bits | Funció ràpida | Funció lenta |
+| --- | --- | --- | --- |
+| 8 lletres i xifres | 47,6 | 6 hores | 6 900 anys |
+| 12 lletres i xifres | 71,5 | 10 000 anys | Inabastable |
+| 4 paraules d'una llista de 7 776 | 51,7 | 4 dies | 116 000 anys |
+| 6 paraules | 77,5 | 700 000 anys | Inabastable |
+
+Només val si és **aleatòria**. `Tardor2026!` compleix qualsevol política de complexitat i cau en segons amb un diccionari i regles.
+
+El que es desa porta la funció, els paràmetres, la sal i el resum. La mateixa contrasenya desada dues vegades:
+
+```text
+$argon2id$v=19$m=19456,t=2,p=1$J34nDAnWqJBO6W425tOckw$3qYsIKo6v+a9…
+$argon2id$v=19$m=19456,t=2,p=1$AP9coJNBaypMBD2VK1Z/xg$BBQY39CIAaVj…
+```
+
+Com que els paràmetres hi són, es poden **apujar** amb el temps: quan l'usuari entra, si els seus són antics, es torna a calcular.
+
+### Una sessió, de principi a fi
+
+```http
+HTTP/1.1 303 See Other
+Location: /inici
+Set-Cookie: __Host-sessio=5b1e…; Path=/; Secure; HttpOnly; SameSite=Lax
+Cache-Control: no-store
+```
+
+- El prefix **`__Host-`** fa que el navegador rebutgi la galeta si no és `Secure`, té `Domain` o no és de l'arrel: un subdomini compromès no la pot substituir.
+- `303` evita que el formulari es torni a enviar en recarregar.
+- `no-store` evita que la pàgina quedi a la memòria cau d'un ordinador compartit.
+
+Operacions que han de **demanar la contrasenya o el segon factor un altre cop**: canviar el correu, la contrasenya, l'MFA o el compte bancari. Després d'un canvi de contrasenya, es tanquen **totes** les altres sessions.
+
+### Ajustar un WAF
+
+1. Mode **detecció** una o dues setmanes amb trànsit real.
+2. Ordenar les alertes per regla i per ruta: les que surten a tothora solen ser falsos positius.
+3. Excloure **una regla en un paràmetre d'una ruta**, no la regla sencera.
+4. Passar a bloqueig i mirar els `403` durant els primers dies.
+5. Cada exclusió, amb motiu i data de revisió.
+
+Exemple típic: l'editor d'articles bloqueja un text tècnic que conté `SELECT … FROM`. L'exclusió correcta és per al camp `contingut` de `/admin/article`, només per a usuaris autenticats.
+
+### Aplicacions amb models de llenguatge
+
+Quan una web incorpora un assistent d'IA, torna el problema de sempre: **barrejar instruccions i dades**. A la **injecció d'instruccions** (*prompt injection*), un text de l'usuari o d'un document que el model llegeix conté ordres. No hi ha cap equivalent perfecte a la consulta parametritzada; per això es limita el **dany**:
+
+- el model té els permisos de l'**usuari**, mai els de l'administrador;
+- les accions importants demanen confirmació humana;
+- la seva resposta es tracta com una **entrada no fiable** i es codifica abans de mostrar-la;
+- no hi ha secrets a les instruccions del sistema.
+
+La referència és l'**OWASP Top 10 per a aplicacions amb LLM**.
+
+### Modelar amenaces en mitja hora
+
+STRIDE, aplicat a «l'usuari descarrega una factura»:
+
+| | Pregunta | Resposta al disseny |
+| --- | --- | --- |
+| **S** Suplantació | Pot fer-se passar per un altre? | Sessió i MFA |
+| **T** Manipulació | Pot canviar la factura? | Només lectura, resum desat |
+| **R** Repudi | Podrà negar que l'ha baixada? | Registre amb usuari i hora |
+| **I** Divulgació | Pot veure la d'un altre? | Comprovar el propietari |
+| **D** Denegació | Pot demanar-ne deu mil? | Límit de taxa |
+| **E** Elevació | Pot arribar a la vista d'administració? | Control per rol al servidor |
+
+## Exercicis resolts
+
+??? example "1. Troba els errors"
+    ```php
+    $id = $_GET['id'];
+    $r = $pdo->query("SELECT * FROM factures WHERE id = $id")->fetch();
+    if (!$r) die("Error SQL: " . print_r($pdo->errorInfo(), true));
+    echo "<h1>Factura de " . $r['client'] . "</h1>";
+    ```
+
+    Quatre: **injecció SQL** (`$id` concatenat), **IDOR** (no comprova el propietari), **missatge d'error detallat** i **XSS emmagatzemat** (el nom del client sense codificar).
+
+    ```php
+    $q = $pdo->prepare('SELECT * FROM factures WHERE id = ? AND client_id = ?');
+    $q->execute([$_GET['id'], $_SESSION['client_id']]);
+    $r = $q->fetch();
+    if (!$r) { http_response_code(404); exit('No trobada'); }
+    echo '<h1>Factura de ' . htmlspecialchars($r['client'], ENT_QUOTES) . '</h1>';
+    ```
+
+    Es respon **404** i no 403 perquè no es pugui deduir quines factures existeixen.
+
+??? example "2. La gravetat no és la prioritat"
+    Una IDOR té CVSS 6,5 (mitjana) i exposa les dades mèdiques de 40 000 persones. Un error en un panell intern té 7,8 (alta) i cal ser administrador local. Quin va primer?
+
+    La **IDOR**. El CVSS base no sap què hi ha a la taula. A l'informe es posen les dues coses: la puntuació tècnica i el **risc per a l'organització**, amb el motiu escrit.
+
+??? example "3. Formulari de pujada de currículums"
+    Dissenya els controls.
+
+    Mida màxima; llista d'extensions i comprovació del **contingut**; nom nou generat pel servidor; desat **fora** del directori públic i sense permís d'execució; antivirus; descàrrega amb `Content-Disposition: attachment` i `nosniff`; accés només per a Recursos Humans; esborrat als mesos previstos, perquè són dades personals.
+
+??? example "4. CSRF: s'evita?"
+    Una web fa `GET /esborra?id=7` i la galeta té `SameSite=Lax`. És segura?
+
+    No. `Lax` **envia** la galeta quan l'usuari obre un enllaç. Una acció que modifica dades ha de ser `POST` (o `DELETE`) amb testimoni CSRF. Amb `POST` i `Lax`, el navegador ja no l'enviaria des d'una altra web, i el testimoni hi afegeix una segona barrera.
 
 ## Preguntes de repàs
 

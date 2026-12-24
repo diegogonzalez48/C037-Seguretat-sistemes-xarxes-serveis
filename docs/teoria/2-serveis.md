@@ -73,7 +73,7 @@ CA arrel (fora de línia) ──signa──► CA intermèdia ──signa──�
 ```
 
 - L'arrel es guarda apagada: si es compromet la intermèdia, es revoca i se'n fa una de nova.
-- La **revocació** es publica amb una llista (CRL) o es consulta (OCSP).
+- La **revocació** es publica amb una llista (CRL) o es consulta (OCSP). L'OCSP està en retirada: Let's Encrypt el va deixar d'oferir el 2025, i l'estratègia actual són certificats de vida curta.
 - El protocol **ACME** automatitza l'emissió i la renovació.
 - La vida dels certificats públics s'escurça: màxim de **200 dies** des del 15 de març de 2026, 100 dies el 2027 i **47 dies** el 2029. Renovar a mà deixa de ser viable.
 
@@ -100,7 +100,7 @@ Una clau secreta compartida entre primari i secundari signa cada missatge. Garan
 Signa els registres de la zona. El resolutor en comprova la signatura seguint una cadena que comença a l'arrel:
 
 ```text
-arrel ──DS──► .cat ──DS──► exemple.cat ──RRSIG──► www.exemple.cat
+arrel ──DS──► .com ──DS──► example.com ──RRSIG──► www.example.com
 ```
 
 | Registre | Contingut |
@@ -209,9 +209,9 @@ L'SMTP tampoc no comprova qui envia: l'adreça del remitent es pot escriure lliu
 | **DMARC** | Què fer si fallen, i on enviar informes | TXT a `_dmarc` | Que el domini de SPF o DKIM **coincideix** amb el que veu l'usuari |
 
 ```text
-exemple.cat.                    TXT "v=spf1 mx -all"
-s2026._domainkey.exemple.cat.   TXT "v=DKIM1; k=rsa; p=…"
-_dmarc.exemple.cat.             TXT "v=DMARC1; p=reject; rua=mailto:dmarc@exemple.cat"
+example.com.                    TXT "v=spf1 mx -all"
+s2026._domainkey.example.com.   TXT "v=DKIM1; k=rsa; p=…"
+_dmarc.example.com.             TXT "v=DMARC1; p=reject; rua=mailto:dmarc@example.com"
 ```
 
 DMARC es desplega a poc a poc: `p=none` per rebre informes, després `quarantine` i finalment `reject`. SPF es trenca amb els reenviaments; DKIM els sobreviu si el missatge no canvia.
@@ -297,6 +297,154 @@ Qui configura no és qui ho hauria de donar per bo: una eina independent o una a
 5. Qui ets? Autenticació.
 6. Què ha passat? Registres.
 7. I si es trenca? Còpia i restauració provada.
+
+## Aprofundiment
+
+### Prioritzar pedaços amb criteri
+
+Dilluns apareixen quatre avisos. Quin ordre?
+
+| Cas | CVSS | EPSS | KEV | Exposició | Termini raonable |
+| --- | --- | --- | --- | --- | --- |
+| A. Passarel·la VPN | 8,1 | 62 % | **Sí** | Internet | **Avui**, o desconnectar-la |
+| B. Servidor web públic | 7,5 | 9 % | No | Internet | Aquesta setmana |
+| C. Base de dades | 9,8 | 0,4 % | No | Només des de l'aplicació | Propera finestra |
+| D. Visor de PDF | 7,8 | 3 % | No | Tots els equips | Desplegament per grups |
+
+La nota més alta (C) queda tercera. L'ordre surt de tres preguntes: **s'està explotant?, hi poden arribar?, què hi ha al darrere?** Si A no té pedaç, es mitiga: tancar l'accés, activar la mesura temporal del fabricant i buscar senyals d'intrusió, perquè el pedaç **no expulsa** qui ja ha entrat.
+
+### DNSSEC: què passa quan caduca
+
+La mateixa zona, consultada a un resolutor que valida. Primer, amb la signatura vigent; després, caducada (sortides reals):
+
+```text
+$ dig www.example
+;; status: NOERROR    ;; flags: qr rd ra ad      ← ad: dada autenticada
+www.example.  300  IN  A  192.0.2.80
+```
+
+```text
+$ dig www.example
+;; status: SERVFAIL   ;; flags: qr rd ra         ← sense resposta
+$ dig www.example +cd                            ← +cd: sense comprovar la signatura
+;; status: NOERROR
+www.example.  300  IN  A  192.0.2.80
+```
+
+El registre del resolutor ho explica:
+
+```text
+validating example/DNSKEY: verify failed due to bad signature (keyid=63529): RRSIG has expired
+```
+
+**Si amb `+cd` respon i sense no, el problema és DNSSEC**, no el servidor. Dues coses que cal vigilar des de fora: la data de caducitat de les signatures i que el DS de la zona mare correspongui a la clau actual.
+
+### TLS: comprovar el que s'ha tancat
+
+Un servidor configurat amb `ssl_protocols TLSv1.2 TLSv1.3` i provat amb cada versió:
+
+| Prova amb `openssl s_client` | Resultat |
+| --- | --- |
+| `-tls1_1` | `tlsv1 alert protocol version` → **rebutjat**, correcte |
+| `-tls1_2` | `ECDHE-ECDSA-AES256-GCM-SHA384` |
+| `-tls1_3` | `TLS_AES_256_GCM_SHA384` |
+
+El nom del xifratge de TLS 1.2 es llegeix per parts: intercanvi de claus (**ECDHE**, efímer), autenticació (**ECDSA**), xifratge (**AES-256-GCM**, amb integritat inclosa) i funció resum. Si no hi ha `ECDHE` ni `DHE`, no hi ha secret cap endavant.
+
+!!! warning "Una prova que enganya"
+    Si el client modern té desactivat TLS 1.1, l'error és seu (`no protocols available`) i **no diu res del servidor**. Cal un client que el permeti (`-cipher 'ALL:@SECLEVEL=0'`) o `testssl.sh`. En qualsevol prova negativa, comproveu **qui** ha rebutjat la connexió.
+
+**Criptografia postquàntica.** Un ordinador quàntic prou gran trencaria ECDHE i RSA. Com que algú pot gravar avui i desxifrar d'aquí a uns anys, els navegadors i OpenSSH ja fan servir intercanvis **híbrids** (X25519 combinat amb ML-KEM, FIPS 203). Per a l'administrador vol dir mantenir OpenSSL i OpenSSH al dia i tenir **inventariat** on es fa servir criptografia.
+
+### Limitar intents
+
+```nginx
+limit_req_zone $binary_remote_addr zone=login:1m rate=5r/m;
+location = /login {
+    limit_req zone=login burst=3 nodelay;
+    limit_req_status 429;
+}
+```
+
+Set peticions seguides des de la mateixa adreça:
+
+```text
+200 200 200 200 429 429 429
+[error] limiting requests, excess: 3.998 by zone "login", client: 127.0.0.1, request: "GET /login HTTP/1.1"
+```
+
+Passa la primera i les tres del marge (`burst`); la resta rep un **429**. Limitacions: una oficina sencera surt per una sola adreça i es pot bloquejar ella mateixa, i un atac **repartit** entre mil adreces hi passa per sota. Es complementa amb un límit **per compte** i amb MFA.
+
+### Llegir un cas de correu
+
+```text
+From: "Direcció" <direccio@example.com>
+Reply-To: direccio.example@correu.example
+Authentication-Results: mx.example.com;
+   spf=pass smtp.mailfrom=butlletins.example; dkim=none; dmarc=fail header.from=example.com
+```
+
+- SPF **passa**, però per a `butlletins.example`: l'atacant fa servir un servidor correcte per al **seu** domini.
+- No hi ha signatura DKIM.
+- DMARC **falla**, perquè cap dels dos s'alinea amb `example.com`.
+- El `Reply-To` porta la resposta a una altra banda: típic del **frau del director general**.
+
+Si `example.com` tingués `p=reject`, el missatge no hauria arribat. I si el domini fos `examp1e.com`, DMARC **passaria**: contra els dominis semblants calen filtres, avisos de «remitent extern» i un procediment per confirmar els pagaments per telèfon.
+
+### Un servei de Linux, engabiat
+
+`systemd` pot limitar un servei sense canviar-lo:
+
+```ini title="/etc/systemd/system/app.service.d/bastionat.conf"
+[Service]
+User=app
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/app
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+```
+
+`systemd-analyze security app` dona una nota d'exposició abans i després. Cada línia respon a «si comprometen l'aplicació, què podran fer?»: aquí, escriure només a `/var/lib/app` i mai guanyar privilegis. S'aplica d'una en una, provant el servei cada vegada.
+
+### Taula de diagnòstic
+
+| Símptoma després de bastionar | Causa probable | Prova |
+| --- | --- | --- |
+| El secundari de DNS no s'actualitza | Clau TSIG o rellotge diferents | Registre: `BADKEY`, `BADTIME` |
+| `SERVFAIL` només en alguns usuaris | DNSSEC; els altres no validen | `dig +cd` |
+| La web carrega sense estils | CSP massa estricta | Consola del navegador; mode `Report-Only` |
+| SFTP es tanca en entrar | Propietari de la gàbia | `journalctl -u ssh` |
+| Correus legítims a la brossa | Proveïdor fora de SPF o sense DKIM | Informes DMARC |
+| Trucades sense àudio | SRTP només en un extrem o ports RTP | Traça SIP, SDP |
+| Clients vells que no connecten | TLS 1.0 o 1.1 desactivat | Registre del servidor: decidir si s'actualitzen o s'aïllen |
+
+## Exercicis resolts
+
+??? example "1. Omplir el registre de bastionatge"
+    Has desactivat l'accés per contrasenya a SSH en un servidor. Escriu l'entrada.
+
+    **B-021, 14/01/2027.** *Sistema:* srv-web, OpenSSH. *Amenaça:* força bruta i credencials filtrades. *Mesura:* `PasswordAuthentication no`, `PermitRootLogin no`. *Abans:* contrasenya permesa. *Referència:* CIS Benchmark de la distribució. *Comprovació:* amb clau, entra; `ssh -o PubkeyAuthentication=no usuari@srv-web`, `Permission denied (publickey)`. *Reversió:* consola de l'hipervisor i restaurar el fitxer. *Responsable i revisió:* dues persones diferents.
+
+??? example "2. Tres segons factors"
+    Classifica SMS, TOTP i clau FIDO2 davant de: duplicat de SIM, web de pesca que reenvia en temps real, i robatori de l'aparell.
+
+    | | Duplicat de SIM | Pesca en temps real | Robatori |
+    | --- | --- | --- | --- |
+    | **SMS** | Cau | Cau | Depèn del bloqueig |
+    | **TOTP** | Resisteix | Cau: el codi es reenvia abans que caduqui | Depèn del bloqueig |
+    | **FIDO2** | Resisteix | **Resisteix**: està lligada al domini real | Cal el PIN o la biometria |
+
+??? example "3. Càlcul de renovacions"
+    25 certificats públics. El 2029 el màxim serà de 47 dies i es renoven quan queda un terç de vida. Quantes renovacions l'any?
+
+    Cada 31 dies: 365 / 31,3 ≈ 11,7 per certificat, unes **290** l'any. Cal ACME, un avís si algun baixa de 10 dies i un inventari: el que caduca sempre és el que ningú recordava.
+
+??? example "4. Extensió 100, contrasenya 100"
+    Una centraleta exposada a Internet genera 3 400 € de trucades en una nit. Escriu tres mesures immediates i tres de fons.
+
+    **Immediates:** tallar el pla de marcatge internacional, canviar els secrets de totes les extensions i avisar l'operador. **De fons:** accés només per VPN o SBC, secrets aleatoris amb límit d'intents, i límit de despesa amb alerta a l'operador. S'han de conservar els registres per a la denúncia i la reclamació.
 
 ## Preguntes de repàs
 

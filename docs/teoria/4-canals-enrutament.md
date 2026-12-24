@@ -291,6 +291,160 @@ Una regla escrita no és una defensa provada. Cada mesura s'ha de comprovar de t
 2. El **prohibit** es bloqueja.
 3. L'intent **queda registrat**.
 
+## Aprofundiment
+
+### Seguir un incident a través de les capes
+
+Un ordinador d'administració obre un document maliciós. Què troba a cada pas en una xarxa plana i en una de defensada:
+
+| Pas de l'intrús | Xarxa plana | Xarxa defensada |
+| --- | --- | --- |
+| Executa el fitxer | Usuari administrador: control total | Usuari sense privilegis i control d'aplicacions |
+| Es connecta a fora | Qualsevol port de sortida | Només web, a través de *proxy* amb registre |
+| Busca altres equips | Els veu tots | Tallafoc local: cap ordinador accepta connexions d'un altre |
+| Suplanta la passarel·la | L'ARP l'accepta tothom | DAI ho descarta i ho **registra** |
+| Arriba al servidor de còpies | Mateixa xarxa | Xarxa de gestió, inaccessible |
+| Algú se n'adona | Quan es xifren els fitxers | Tres alertes abans |
+
+Cap mesura per si sola no l'hauria aturat. La **suma** l'ha fet lent i sorollós, i això dona temps.
+
+### OSPF amb autenticació i sense
+
+Laboratori real amb tres encaminadors (FRRouting). S'activa l'autenticació **només** en un extrem de l'enllaç entre R1 i R2:
+
+```text
+R1# show ip ospf neighbor
+Neighbor ID  Pri State     Dead Time  Address     Interface
+3.3.3.3        1 Full/DR   34.900s    10.0.13.2   a13        ← R2 ha desaparegut
+R1# show ip route 192.168.30.0/24
+  Known via "ospf", distance 110, metric 110 …  via 10.0.13.2   ← marrada per l'enllaç lent
+```
+
+Amb la mateixa clau als dos costats, el veí torna a `Full`, la mètrica torna a 30 i la interfície mostra `Cryptographic authentication enabled`.
+
+Dues lectures:
+
+- **Seguretat:** un encaminador sense la clau no pot entrar a la conversa ni injectar rutes.
+- **Operació:** activar-la en producció **talla el veïnatge** fins que els dos extrems coincideixen. Es fa enllaç per enllaç, en finestra de manteniment i començant pel costat **més llunyà**, per no quedar-se fora.
+
+A la prova s'ha fet servir MD5, l'única opció d'aquella versió de FRR. En equips que ho admetin s'ha de triar **HMAC-SHA-256** (RFC 5709), amb una cadena de claus que permeti canviar-les sense tall.
+
+### 802.1X, pas a pas
+
+```text
+ Suplicant              Autenticador (commutador)          RADIUS
+    │ ── EAPOL-Start ───────► │                               │
+    │ ◄─ EAP-Request/Identity │                               │
+    │ ── EAP-Response ──────► │ ── Access-Request ──────────► │
+    │ ◄═══════════ túnel TLS: el client valida el servidor ══►│
+    │                         │ ◄─ Access-Accept + VLAN 20 ── │
+    │ ◄─ EAP-Success ──────── │  obre el port a la VLAN 20    │
+```
+
+Fins al final, el port **només** deixa passar EAPOL. El commutador no veu la contrasenya: fa de missatger.
+
+| Situació | Què s'ha de decidir abans |
+| --- | --- |
+| Impressora sense 802.1X | MAB, en una VLAN amb accés mínim |
+| RADIUS no respon | VLAN crítica, o port tancat? Cal un segon RADIUS |
+| Certificat caducat | Avís previ, i VLAN de remei per renovar-lo |
+| Equip nou sense configurar | Presa de preparació controlada |
+
+Es desplega primer en **mode monitor**: s'autentica i es registra, però no es talla ningú.
+
+### Per què la taula MAC és un objectiu
+
+Un commutador d'accés pot tenir 8 192 entrades. A 1 Gbit/s hi caben 1,49 milions de trames mínimes per segon: en teoria, la taula s'ompliria en **5,5 mil·lisegons**. Amb `switchport port-security maximum 2`, la tercera adreça ja dispara la violació. No cal aturar un atac ràpid: cal que el límit sigui **petit**.
+
+### WireGuard: què vol dir `AllowedIPs`
+
+```ini title="Passarel·la"
+[Interface]
+Address = 10.99.0.1/24
+ListenPort = 51820
+PrivateKey = ********
+
+[Peer]                         # portàtil d'Anna
+PublicKey = …
+AllowedIPs = 10.99.0.11/32
+```
+
+`AllowedIPs` fa dues feines: **encaminament** (què s'envia a aquest extrem) i **filtre** (quins orígens se n'accepten). Al servidor ha de ser un **/32** per persona: amb `10.99.0.0/24`, el portàtil d'Anna podria fer servir l'adreça d'un altre.
+
+Al client decideix el tipus de túnel:
+
+| `AllowedIPs` al client | Resultat |
+| --- | --- |
+| `10.10.0.0/16` | Túnel **dividit**: només la xarxa de l'empresa |
+| `0.0.0.0/0, ::/0` | Túnel **complet**. Si s'oblida `::/0`, l'IPv6 surt per fora |
+
+WireGuard **no respon** a qui no té una clau vàlida: un escaneig no el detecta. A canvi, si no connecta tampoc no diu per què. Es mira `wg show`: si no hi ha *latest handshake*, falla la clau, l'adreça o el port UDP; si n'hi ha i no passa trànsit, són les rutes, el tallafoc o `AllowedIPs`.
+
+La clau identifica l'**aparell**, no la persona. Per donar de baixa algú s'elimina el seu bloc; per exigir MFA cal un producte que l'afegeixi al damunt.
+
+### Denegació de servei, en números
+
+**Inundació SYN.** Una cua de 4 096 connexions a mig obrir contra 1 Gbit/s de SYN (1,49 milions per segon) s'omple en **menys de 3 ms**. Ampliar la cua no serveix de res; les SYN cookies, sí, perquè no en reserven.
+
+**Amplificació.** Si 60 bytes de petició generen 3 000 de resposta, el factor és 50. Amb 100 Mbit/s propis, l'atacant llança **5 Gbit/s** contra la víctima. Un sol servidor obert de la teva xarxa pot participar-hi: tancar-lo protegeix **els altres**.
+
+**Detectar un escaneig.** Un comptador de nftables per als SYN que superen 20 per segon, amb un marge de 30:
+
+```text
+tcp flags & (syn|ack) == syn limit rate over 20/second burst 30 packets counter
+```
+
+Un escaneig de 1 000 ports hi deixa `packets 970`: els 30 primers entren al marge i la resta compta. Un usuari normal gairebé no hi surt mai, i el llindar s'ajusta mirant el trànsit d'una setmana.
+
+### Llegir una alerta d'IDS
+
+```text
+[1:1000001:1] Possible tunel DNS  {UDP} 10.10.20.37:51522 -> 10.10.10.10:53
+```
+
+Abans de decidir si és un atac:
+
+1. **Qui és** 10.10.20.37? (DHCP, inventari.)
+2. **Què** consultava? Noms llargs i aleatoris del mateix domini, o un antivirus que consulta reputació?
+3. **Quant**: tres consultes o tres mil?
+4. **Què més** ha fet aquest equip en aquella hora?
+5. Resultat: **veritable positiu**, **fals positiu** (ajustar la regla amb motiu escrit) o **cal més informació**.
+
+Una regla que dona cent falsos positius al dia és pitjor que no tenir-la: ensenya a ignorar les alertes.
+
+### Taula de diagnòstic
+
+| Símptoma després de la mesura | Causa probable | On mirar |
+| --- | --- | --- |
+| Ningú rep adreça | Port cap al servidor DHCP no marcat de confiança | `show ip dhcp snooping` |
+| Un equip amb IP fixa no comunica | DAI sense entrada estàtica | Registre: `DHCP_SNOOPING_DENY` |
+| Port en `err-disabled` | BPDU Guard o seguretat de port | Buscar un commutador no autoritzat |
+| Wi-Fi Enterprise demana acceptar un certificat | Perfil sense CA ni nom del servidor | Distribuir el perfil per MDM |
+| VPN connecta i no passa trànsit | Rutes, `AllowedIPs`, MTU | `wg show`, ping amb mides diferents |
+| uRPF descarta trànsit bo | Encaminament asimètric | Mode *loose* |
+
+## Exercicis resolts
+
+??? example "1. Matriu de zones"
+    Una empresa té usuaris, servidors, DMZ, gestió, IoT i convidats. La web de la DMZ consulta una base de dades interna. Quines regles calen per a la DMZ?
+
+    Internet → DMZ: TCP 443. DMZ → servidors: **només** de la web a la base, al seu port. Gestió → DMZ: SSH. DMZ → Internet: actualitzacions, a través de *proxy*. La resta, denegat i registrat. La connexió cap a la base és el punt feble: el compte de l'aplicació ha de tenir els permisos mínims.
+
+??? example "2. Quina defensa actua?"
+    a) Un alumne connecta un encaminador domèstic i reparteix adreces. b) Algú envia ARP dient que és la passarel·la. c) Un equip envia paquets amb l'adreça d'un servidor. d) Un commutador nou s'anuncia com a arrel.
+
+    a) **DHCP snooping** descarta les ofertes d'un port no de confiança. b) **DAI**. c) **IP Source Guard**. d) **BPDU Guard**, si és en un port d'usuari; **Root Guard**, en un enllaç cap a un altre commutador.
+
+??? example "3. Wi-Fi d'un institut"
+    Hi ha professorat, alumnat, convidats i projectors que només admeten WPA2. Proposa els SSID.
+
+    Un SSID **WPA3-Enterprise** per a professorat i alumnat, amb la VLAN assignada per RADIUS segons el grup. Un SSID de convidats amb OWE o portal, aïllament de clients i només Internet. Un SSID WPA2 amb clau llarga per als projectors, en VLAN IoT i sense accés a la resta. Tres SSID: cadascun de més ocupa temps d'aire.
+
+??? example "4. Atac de 20 Gbit/s"
+    La línia és d'1 Gbit/s. Qui fa què durant la primera hora?
+
+    **Tècnic:** confirma amb les gràfiques que és volum i no una avaria, i envia mostres (destinació, ports, orígens). **Responsable:** truca al proveïdor per activar el filtratge o el desviament del trànsit. **Comunicació:** avisa els usuaris per un canal que no depengui de la línia. **Una altra persona:** revisa accessos i alertes, per si és una distracció. Tot amb hora, per a l'informe.
+
 ## Preguntes de repàs
 
 ??? question "Per què DAI no funciona bé sense DHCP snooping?"

@@ -229,6 +229,7 @@ Un dispositiu que no es pot assegurar s'ha d'**aïllar**. La xarxa IoT és una V
 | --- | --- |
 | **ETSI EN 303 645** | Bones pràctiques per a l'IoT de consum: sense contrasenyes per defecte universals, via per comunicar vulnerabilitats, actualitzacions |
 | **Reglament de ciberresiliència** (UE 2024/2847) | Obligacions als fabricants de productes digitals: notificació des de l'11/9/2026 i aplicació completa l'11/12/2027 |
+| **EN 18031** | Norma harmonitzada per complir els requisits de ciberseguretat dels equips de ràdio (Reglament delegat UE 2022/30), exigibles des de l'1/8/2025 |
 | **IEC 62443** | Seguretat dels sistemes industrials (OT) |
 
 ## 1.7 Posada en servei i recuperació del funcionament dels dispositius
@@ -276,6 +277,143 @@ Abans de llençar o vendre un dispositiu: esborrat segur, desvinculació del com
 ### Desenvolupar i provar
 
 L'**emulador** d'Android permet provar configuracions i aplicacions sense risc. L'**anàlisi estàtica** mira el codi i el manifest sense executar l'aplicació; la **dinàmica** n'observa el comportament mentre s'executa.
+
+## Aprofundiment
+
+### Cas: un telèfon perdut, minut a minut
+
+Una comercial perd el telèfon a les 18:00 i avisa a les 18:40.
+
+| Hora | Situació | Què protegeix les dades |
+| --- | --- | --- |
+| 18:00 | El telèfon queda en un taxi, bloquejat | El **xifratge** lligat al PIN i al maquinari |
+| 18:05 | Algú prova PIN | L'**element segur** alenteix i limita els intents |
+| 18:10 | Treuen la SIM i la posen en un altre aparell | El **PIN de la SIM**. Sense, poden rebre els SMS de verificació |
+| 18:40 | Avís al servei d'informàtica | L'**MDM** bloqueja l'aparell i ordena l'esborrat del perfil de treball |
+| 18:45 | L'aparell és apagat o sense cobertura | L'ordre queda **pendent** fins que es connecti: no es pot donar per fet |
+| 18:50 | Es tanquen les sessions al **servidor** i es revoquen els certificats | Funciona encara que el telèfon no torni a connectar-se mai |
+
+Dues lliçons: l'esborrat remot **no és immediat**, i l'acció més segura es fa al servidor, no al telèfon. Si el dispositiu tenia dades personals i no estava xifrat, s'ha de valorar si és una **bretxa** notificable.
+
+### Avaluar una aplicació abans d'autoritzar-la
+
+| Pregunta | On es mira | Senyal d'alarma |
+| --- | --- | --- |
+| Qui la publica? | Fitxa de la botiga, web del fabricant | Nom gairebé igual al d'una altra |
+| Quins permisos demana? | Manifest, fitxa de privadesa | Una llanterna que demana contactes i SMS |
+| Demana **accessibilitat** o ser administradora? | Primera execució | Permet llegir la pantalla i prémer botons: molt habitual en troians bancaris |
+| Quan es va actualitzar? | Fitxa | Anys sense versions |
+| On envia les dades? | Captura al laboratori amb un compte de prova | HTTP sense xifrar, dominis desconeguts |
+
+### MQTT segur, comprovat
+
+Un *broker* Mosquitto que exigeix certificat de client i aplica permisos per tema:
+
+```text title="mosquitto.conf"
+listener 8883
+cafile /etc/mosquitto/ca.crt
+certfile /etc/mosquitto/broker.crt
+keyfile /etc/mosquitto/broker.key
+require_certificate true
+use_identity_as_username true
+allow_anonymous false
+acl_file /etc/mosquitto/acl
+```
+
+```text title="acl"
+pattern write planta1/%u/#
+
+user tauler
+topic read planta1/#
+```
+
+`%u` és el nom del certificat: cada sensor només pot escriure a la seva branca, sense haver de fer una regla per a cadascun. Tres proves i el que respon (sortides reals):
+
+| Prova | Resultat | Registre del *broker* |
+| --- | --- | --- |
+| `sensor1` publica a `planta1/sensor1/temp` | Arriba al tauler: `planta1/sensor1/temp 21.5` | `Received PUBLISH` |
+| `sensor1` publica a `planta1/sensor2/temp` | `Publish 1 failed: Not authorized.` | `Denied PUBLISH` |
+| Un client sense certificat | `Error: The connection was lost.` | `peer did not return a certificate` |
+
+La segona prova és la important: si **roben un sensor**, no pot falsejar les dades dels altres. L'avís «Not authorized» només el rep el client amb **MQTT 5** i QoS 1; amb MQTT 3.1.1 el *broker* descarta el missatge i el client no se n'assabenta.
+
+### Signar un microprogramari
+
+El fabricant signa un **manifest** amb la versió i el resum de la imatge; el dispositiu només porta la clau **pública**:
+
+```text title="manifest"
+versio=2.4.1
+sha256=<resum de la imatge>
+```
+
+```text
+$ openssl pkeyutl -verify -rawin -pubin -inkey publica.pem -in manifest -sigfile manifest.sig
+Signature Verified Successfully
+
+$ sed -i 's/2.4.1/2.4.9/' manifest      # algú intenta canviar el número de versió
+$ openssl pkeyutl -verify …
+Signature Verification Failure
+```
+
+El dispositiu ha de fer **quatre** comprovacions, i en aquest ordre:
+
+1. La signatura del manifest és correcta.
+2. El model i la revisió de maquinari coincideixen.
+3. La versió és **més nova** que la instal·lada.
+4. El resum de la imatge coincideix amb el del manifest.
+
+Publicar només un SHA-256 al costat de la imatge no és el mateix: qui pugui canviar la imatge del servidor, també pot canviar el resum.
+
+### Càmera desconeguda: de la caixa a la xarxa
+
+| Pas | Què s'observa | Decisió |
+| --- | --- | --- |
+| 1. Xarxa de proves aïllada | Demana DHCP, DNS i NTP | Normal |
+| 2. Ports oberts | 80, 554 i **23** | Tancar Telnet; si no es pot, descartar-la |
+| 3. Trànsit de sortida | Connexió permanent a un núvol extern | Es pot fer servir sense? Bloquejar i provar |
+| 4. Credencials | `admin` i contrasenya de fàbrica | Canviar-les abans de res més |
+| 5. Suport | L'última versió és de fa tres anys | **No comprar-ne més** |
+| 6. Ubicació definitiva | VLAN IoT; només el gravador hi arriba | Regla i prova que no arriba a la xarxa d'usuaris |
+
+### Terminis del Reglament de ciberresiliència
+
+Des de l'11 de setembre de 2026, el fabricant que sap que s'està **explotant** una vulnerabilitat del seu producte, o que té un incident greu, ho comunica per la plataforma única d'ENISA:
+
+| Termini | Què s'envia |
+| --- | --- |
+| 24 hores | Avís inicial |
+| 72 hores | Notificació completa |
+| 14 dies des que hi ha correcció (vulnerabilitat) o 1 mes (incident) | Informe final |
+
+Qui compra també hi té un paper: demanar per contracte la **data de fi de suport** i el canal d'avisos de seguretat.
+
+## Exercicis resolts
+
+??? example "1. BYOD, COPE o COBO?"
+    a) Una ONG on el voluntariat fa servir el seu mòbil per llegir el correu. b) Un hospital amb tauletes compartides per registrar constants. c) Una consultora que dona un mòbil a cada persona i en permet l'ús privat.
+
+    a) **BYOD** amb MAM: l'organització només controla les aplicacions de feina. b) **COBO**, en mode quiosc i sense comptes personals. c) **COPE**: gestiona l'aparell i respecta l'espai personal. En tots tres casos cal una política escrita que digui què es controla.
+
+??? example "2. Regles per a una VLAN de sensors"
+    Els sensors (10.40.0.0/24) publiquen a un *broker* (10.10.10.30), necessiten hora (10.10.10.10) i res més. Escriu les regles.
+
+    | N. | Origen | Destinació | Servei | Acció |
+    | --- | --- | --- | --- | --- |
+    | 1 | 10.40.0.0/24 | 10.10.10.30 | TCP 8883 | Permetre |
+    | 2 | 10.40.0.0/24 | 10.10.10.10 | UDP 123 | Permetre |
+    | 3 | 10.40.0.0/24 | Qualsevol | Qualsevol | **Denegar i registrar** |
+
+    Si el *broker* es configura amb un nom, cal també el DNS. La regla 3 amb registre és una alarma gratuïta: un sensor que prova d'anar a un altre lloc està mal configurat o compromès.
+
+??? example "3. Un encaminador que no arrenca després d'actualitzar"
+    El LED parpelleja i no respon a la seva adreça. Ordena les accions.
+
+    1. Esperar el temps que indica el fabricant, sense tallar el corrent. 2. Arrencar en *failsafe* i mirar si el sistema hi és. 3. Restablir la configuració. 4. Recuperació per TFTP amb la imatge **exacta** de la revisió de maquinari. 5. Consola sèrie. 6. Substituir-lo i restaurar la còpia. Es comença sempre pel que destrueix menys.
+
+??? example "4. Prioritzar dispositius"
+    Tens una càmera exterior sense suport, una impressora actualitzable amb la contrasenya de fàbrica i un termòstat aïllat amb suport fins al 2030. Per on comences?
+
+    Per la **impressora**: es resol en cinc minuts i és a la xarxa d'usuaris. Després, la **càmera**: aïllar-la avui i planificar-ne la substitució; és la que té més risc, perquè no té solució i està en un lloc accessible. El termòstat ja està controlat: revisar-lo un cop l'any.
 
 ## Preguntes de repàs
 
