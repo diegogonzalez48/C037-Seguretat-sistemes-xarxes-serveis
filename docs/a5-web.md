@@ -65,6 +65,10 @@ echo htmlspecialchars($nom, ENT_QUOTES, 'UTF-8');
 **Validar l'entrada** (format esperat) i **codificar la sortida** (segons on es mostra: HTML, atribut, JavaScript,
 URL) són dues defenses diferents i calen totes dues.
 
+!!! tip "La mateixa injecció, en una automatització"
+    Material opcional. Al [lab 4 de Git segur](https://diegogonzalez48.github.io/Git-Segur/labs/lab4-flux/), el títol d'una proposta de canvi acaba executant ordres en un *workflow*. La causa és la de la taula, entrada d'altri dins d'una ordre, i la solució també: separar les dades del codi.
+    La [L6](https://diegogonzalez48.github.io/Git-Segur/l06-automatitzar/) explica com es bastionen els *workflows*. Només contra el teu servidor, amb el compromís ètic signat.
+
 ## 4. Sessions, autenticació i referències a objectes
 
 - Galetes de sessió amb `Secure`, `HttpOnly` i `SameSite=Lax` o `Strict`; identificador nou en iniciar sessió.
