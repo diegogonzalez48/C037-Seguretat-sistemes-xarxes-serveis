@@ -22,6 +22,9 @@
 | VLAN hopping | Negocia un troncal (DTP) o fa doble etiquetatge | Ports d'accés fixos, `nonegotiate`, VLAN nativa no usada |
 | Equip no autoritzat | Es connecta a qualsevol presa | 802.1X |
 
+!!! tip "Per què importa el DHCP fals: Arrencada per xarxa segura"
+    Un DHCP fals no només canvia la passarel·la: als equips que arrenquen per xarxa els pot donar **el sistema sencer**. Al [lab 2](https://diegogonzalez48.github.io/NetBoot-Segur/labs/lab2-intrus/) es veu què atura Secure Boot i què no, i la [L12](https://diegogonzalez48.github.io/NetBoot-Segur/l12-defensa/) té la llista de mesures. És opcional.
+
 ## 2. Pla de gestió i ports
 
 ```text
