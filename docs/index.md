@@ -74,3 +74,6 @@ Cada pàgina de la guia segueix la mateixa estructura:
     - `ns1`, `www`, `mail`, `pbx` i `dc01` són els servidors de l'organització simulada; `sw1` és un Cisco 2960 i `r1` un Cisco 1941.
     - Abans de cada canvi, fes una instantània a Proxmox o una còpia de la configuració: un bastionatge mal fet també és una caiguda de servei.
     - L'ús d'IA generativa es permet per entendre configuracions i errors, però s'ha de declarar i cal verificar cada ordre abans d'aplicar-la.
+
+!!! note "Llicència i autoria"
+    Material docent de Diego González (curs 2026-27), amb llicència [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca). Les marques són dels seus propietaris. Els textos oficials del currículum (resultats d'aprenentatge, criteris i títols dels continguts) són de la Generalitat de Catalunya.
