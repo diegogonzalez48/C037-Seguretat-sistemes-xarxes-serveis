@@ -102,6 +102,11 @@ _dmarc.empresa.lab.          IN TXT "v=DMARC1; p=quarantine; rua=mailto:dmarc@em
 
 Rspamd signa amb DKIM (`dkim_signing`), comprova SPF, DKIM i DMARC en el correu entrant i puntua el correu brossa.
 
+!!! tip "Per aprofundir: Correu segur"
+    Material opcional. El maig de 2026 DMARC va canviar (RFC 9989): `pct` desapareix i arriben `np` i `t`. Ho explica la [L3](https://diegogonzalez48.github.io/Correu-Segur/l3-dmarc/), i la [L5](https://diegogonzalez48.github.io/Correu-Segur/l5-desplegar/) dona el calendari per endurir la política sense perdre correu.
+
+    Al [lab 2](https://diegogonzalez48.github.io/Correu-Segur/labs/lab2/) revises una zona heretada amb vuit problemes.
+
 ## 5. Comprovació
 
 ```bash

@@ -112,6 +112,9 @@ step ca revoke --cert www.crt --key www.key     # revocació
 La clau privada de l'arrel no es queda mai a la màquina en línia. Distribueix el certificat de l'arrel als clients
 (GPO a Windows, `update-ca-trust` o `update-ca-certificates` a Linux).
 
+!!! tip "Per aprofundir: Certificats segurs"
+    Material opcional. Una CA de dos nivells i [step-ca amb ACME](https://diegogonzalez48.github.io/Certificats-Segurs/l3-step/), [mTLS](https://diegogonzalez48.github.io/Certificats-Segurs/l5-mtls/) i què passa quan [es filtra una clau](https://diegogonzalez48.github.io/Certificats-Segurs/l6-revocar/): revocar-la no serveix de res si el servidor no rep la llista nova.
+
 ## Autoavaluació
 
 ??? question "Per què una línia de base ha de ser mesurable?"
