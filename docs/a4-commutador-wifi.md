@@ -99,9 +99,7 @@ Els equips amb IP fixa (servidors, impressora) no tenen vincle de DHCP: cal una 
 
 ## 4. 802.1X amb FreeRADIUS
 
-```text
-Suplicant (PC) ──EAPOL──► Autenticador (sw1) ──RADIUS──► Servidor d'autenticació (FreeRADIUS) ──► AD/LDAP
-```
+[![L'equip parla amb el commutador, aquest amb FreeRADIUS, i el port s'obre quan RADIUS accepta](assets/images/8021x.svg){ width="800" loading=lazy }](assets/images/8021x.svg)
 
 ```text
 ! sw1

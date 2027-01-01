@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Una taula que atura tres atacs</title>
+<desc id="d">DHCP snooping apunta quin port té cada adreça. Amb aquesta taula, la inspecció ARP descarta respostes falses i IP Source Guard descarta paquets amb l&#x27;origen inventat. Un servidor DHCP en un port d&#x27;usuari queda bloquejat.</desc>
+<defs><marker id="f00695c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00695c"/></marker><marker id="fb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs>
+<rect x="1" y="1" width="798" height="438" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Una taula que atura tres atacs</text>
+<rect x="62" y="88" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="98" cy="94.5" r="2.4" fill="#fff"/><rect x="68" y="93.2" width="16" height="2.6" fill="#fff"/>
+<rect x="62" y="103" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="98" cy="109.5" r="2.4" fill="#fff"/><rect x="68" y="108.2" width="16" height="2.6" fill="#fff"/>
+<rect x="62" y="118" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="98" cy="124.5" r="2.4" fill="#fff"/><rect x="68" y="123.2" width="16" height="2.6" fill="#fff"/>
+<text x="84" y="152" font-size="14" fill="#17313a" text-anchor="middle" font-weight="700">DHCP bo</text>
+<polyline points="116,110 186,110" fill="none" stroke="#00695c" stroke-width="3" stroke-linejoin="round" marker-end="url(#f00695c)" marker-start="url(#f00695c)"/>
+<text x="152" y="98" font-size="12" fill="#00695c" text-anchor="middle" font-weight="600">de confiança</text>
+<rect x="190" y="62" width="582" height="216" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="204" y="85" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Commutador</text>
+<rect x="210" y="96" width="542" height="80" rx="8" fill="#ffffff" stroke="#00695c" stroke-width="1.8"/>
+<text x="224" y="117" font-size="14" fill="#00695c" text-anchor="start" font-weight="700">Taula de vincles</text>
+<text x="224" y="134" font-size="13" fill="#48606a" text-anchor="start" font-weight="700">IP</text>
+<text x="380" y="134" font-size="13" fill="#48606a" text-anchor="start" font-weight="700">MAC</text>
+<text x="580" y="134" font-size="13" fill="#48606a" text-anchor="start" font-weight="700">port</text>
+<text x="690" y="134" font-size="13" fill="#48606a" text-anchor="start" font-weight="700">VLAN</text>
+<text x="224" y="152" font-size="13" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">10.10.20.51</text>
+<text x="380" y="152" font-size="13" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">aa:bb:cc:00:00:51</text>
+<text x="580" y="152" font-size="13" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">Fa0/5</text>
+<text x="690" y="152" font-size="13" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">20</text>
+<text x="224" y="170" font-size="13" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">10.10.20.52</text>
+<text x="380" y="170" font-size="13" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">aa:bb:cc:00:00:52</text>
+<text x="580" y="170" font-size="13" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">Fa0/6</text>
+<text x="690" y="170" font-size="13" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">20</text>
+<polyline points="284,178 284,202" fill="none" stroke="#00695c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="196.0" y="205.0" width="176" height="54" rx="9" fill="#00695c" stroke="#00695c" stroke-width="1.8"/>
+<text x="284" y="227.9" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">DHCP snooping</text>
+<text x="284" y="246.9" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">ofertes de DHCP</text>
+<polyline points="480,178 480,202" fill="none" stroke="#00695c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="392.0" y="205.0" width="176" height="54" rx="9" fill="#00695c" stroke="#00695c" stroke-width="1.8"/>
+<text x="480" y="227.9" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">DAI</text>
+<text x="480" y="246.9" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">respostes ARP</text>
+<polyline points="676,178 676,202" fill="none" stroke="#00695c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="588.0" y="205.0" width="176" height="54" rx="9" fill="#00695c" stroke="#00695c" stroke-width="1.8"/>
+<text x="676" y="227.9" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">IP Source Guard</text>
+<text x="676" y="246.9" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">adreça d&#x27;origen</text>
+<polyline points="284,308 284,264" fill="none" stroke="#b3261e" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="196" y="310" width="176" height="54" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="284" y="332" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">DHCP fals en un</text>
+<text x="284" y="351" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">port d&#x27;usuari</text>
+<polyline points="480,308 480,264" fill="none" stroke="#b3261e" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="392" y="310" width="176" height="54" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="480" y="332" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">«la passarel·la</text>
+<text x="480" y="351" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">soc jo»</text>
+<polyline points="676,308 676,264" fill="none" stroke="#b3261e" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<rect x="588" y="310" width="176" height="54" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="676" y="332" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">paquets amb una</text>
+<text x="676" y="351" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">adreça inventada</text>
+<circle cx="150" cy="337" r="13" fill="#b3261e"/><path d="M145 332l10 10m0-10l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<text x="128" y="342" font-size="15" fill="#b3261e" text-anchor="end" font-weight="700">L&#x27;atac</text>
+<rect x="28" y="380" width="744" height="40" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="404" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Els equips amb adreça fixa no surten a la taula: s&#x27;hi han d&#x27;afegir a mà o DAI els bloquejarà.</text>
+</svg>

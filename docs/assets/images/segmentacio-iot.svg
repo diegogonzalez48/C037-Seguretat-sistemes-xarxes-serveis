@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Un aparell del qual no et pots refiar, tancat en una xarxa</title>
+<desc id="d">Els dispositius IoT són en una VLAN pròpia. Poden arribar al broker, al DNS i al NTP, i a internet només cap al fabricant. No poden arribar a usuaris ni servidors. L&#x27;administració sí que hi pot entrar.</desc>
+<defs><marker id="f00695c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00695c"/></marker><marker id="f0b57a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b57a4"/></marker><marker id="f6a3d9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a3d9a"/></marker><marker id="fb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs>
+<rect x="1" y="1" width="798" height="418" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Un aparell del qual no et pots refiar, tancat en una xarxa</text>
+<rect x="28" y="140" width="210" height="138" rx="12" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.6"/>
+<text x="42" y="163" font-size="15" fill="#6a3d9a" text-anchor="start" font-weight="700">VLAN IoT</text>
+<circle cx="82" cy="206" r="18" fill="#ffffff" stroke="#6a3d9a" stroke-width="2.4"/><circle cx="82" cy="206" r="6" fill="#6a3d9a"/>
+<text x="82" y="246" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">càmera</text>
+<circle cx="184" cy="206" r="18" fill="#ffffff" stroke="#6a3d9a" stroke-width="2.4"/><circle cx="184" cy="206" r="6" fill="#6a3d9a"/>
+<text x="184" y="246" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">sensor</text>
+<rect x="351" y="181" width="18" height="54" rx="2" fill="#ffffff" stroke="#b3261e" stroke-width="2"/>
+<path d="M351 194h18M351 208h18M351 222h18M360 181v13M356 194v14M364 208v14M360 222v13" stroke="#b3261e" stroke-width="1.8"/>
+<rect x="500" y="60" width="272" height="56" rx="8" fill="#e0f2f0" stroke="#00695c" stroke-width="1.7"/>
+<text x="516" y="85" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Broker, DNS i NTP interns</text>
+<text x="516" y="105" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">el que necessiten per funcionar</text>
+<polyline points="374,190.0 496,88" fill="none" stroke="#00695c" stroke-width="3" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<circle cx="436" cy="148.0" r="13" fill="#00695c"/><path d="M430 148.0l4 5l8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="500" y="132" width="272" height="56" rx="8" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.7"/>
+<text x="516" y="157" font-size="15" fill="#0b57a4" text-anchor="start" font-weight="700">Internet</text>
+<text x="516" y="177" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">només el servidor del fabricant</text>
+<polyline points="374,200.8 496,160" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round" marker-end="url(#f0b57a4)"/>
+<circle cx="436" cy="184.0" r="13" fill="#00695c"/><path d="M430 184.0l4 5l8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="500" y="204" width="272" height="56" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.7"/>
+<text x="516" y="229" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">Usuaris i servidors</text>
+<text x="516" y="249" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">denegat i registrat</text>
+<polyline points="374,211.6 496,232" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#fb3261e)"/>
+<circle cx="436" cy="224.0" r="13" fill="#b3261e"/><path d="M431 219.0l10 10m0-10l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<polyline points="242,208 346,208" fill="none" stroke="#6a3d9a" stroke-width="3" stroke-linejoin="round" marker-end="url(#f6a3d9a)"/>
+<rect x="340" y="283" width="40" height="27" rx="3" fill="#00695c"/><rect x="344" y="287" width="32" height="19" fill="#fff"/><path d="M356 310h8v5h7v4h-22v-4h7z" fill="#00695c"/>
+<text x="396" y="306" font-size="14" fill="#00695c" text-anchor="start" font-weight="700">Administració</text>
+<polyline points="334,300 200,300 200,282" fill="none" stroke="#00695c" stroke-width="3" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="28" y="338" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="362" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">Si entren a la càmera, no poden passar d&#x27;aquí. La connexió la comença sempre l&#x27;administració, mai l&#x27;aparell.</text>
+<text x="44" y="384" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Abans de comprar: fins quan rep actualitzacions? Es pot canviar la contrasenya? Funciona sense el núvol?</text>
+</svg>

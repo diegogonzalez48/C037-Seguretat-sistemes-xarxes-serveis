@@ -207,6 +207,8 @@ La xarxa de zombis **Mirai** (2016) només necessitava el primer error: provava 
 
 ### Segmentació
 
+[![La VLAN d'IoT arriba al broker i al fabricant, però no als usuaris ni als servidors](../assets/images/segmentacio-iot.svg){ width="800" loading=lazy }](../assets/images/segmentacio-iot.svg)
+
 Un dispositiu que no es pot assegurar s'ha d'**aïllar**. La xarxa IoT és una VLAN pròpia amb regles senzilles:
 
 | Origen | Destinació | Regla |

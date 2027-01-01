@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 512" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">El port està tancat fins que algú respon per tu</title>
+<desc id="d">L&#x27;equip parla EAPOL amb el commutador, que fa de missatger cap al servidor RADIUS. L&#x27;equip i el RADIUS creen un túnel TLS. Quan RADIUS accepta, el commutador obre el port a la VLAN que toca.</desc>
+<defs><marker id="f00695c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00695c"/></marker><marker id="f0b57a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b57a4"/></marker><marker id="f6a3d9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a3d9a"/></marker></defs>
+<rect x="1" y="1" width="798" height="510" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">El port està tancat fins que algú respon per tu</text>
+<rect x="100" y="79" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="104" y="83" width="32" height="19" fill="#fff"/><path d="M116 106h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="120" y="138" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">Equip</text>
+<text x="120" y="156" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">suplicant</text>
+<polyline points="120,166 120,424" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="362" y="77" width="76" height="38" rx="6" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M378 90h42m-6-5l6 5l-6 5M422 103h-42m6-5l-6 5l6 5"/></g>
+<text x="400" y="138" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">sw1</text>
+<text x="400" y="156" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">autenticador</text>
+<polyline points="400,166 400,424" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="658" y="74" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="694" cy="80.5" r="2.4" fill="#fff"/><rect x="664" y="79.2" width="16" height="2.6" fill="#fff"/>
+<rect x="658" y="89" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="694" cy="95.5" r="2.4" fill="#fff"/><rect x="664" y="94.2" width="16" height="2.6" fill="#fff"/>
+<rect x="658" y="104" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="694" cy="110.5" r="2.4" fill="#fff"/><rect x="664" y="109.2" width="16" height="2.6" fill="#fff"/>
+<text x="680" y="138" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">FreeRADIUS</text>
+<text x="680" y="156" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">servidor</text>
+<polyline points="680,166 680,424" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="122,188 396,188" fill="none" stroke="#0b57a4" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f0b57a4)"/>
+<rect x="184.5" y="175.95" width="149" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="259.0" y="191.55" font-size="13" fill="#0b57a4" text-anchor="middle" font-weight="600">EAPOL: vull entrar</text>
+<circle cx="142" cy="188" r="13" fill="#0b57a4"/>
+<text x="142" y="193" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<polyline points="398,230 124,230" fill="none" stroke="#00695c" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="223.5" y="217.95" width="75" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="261.0" y="233.55" font-size="13" fill="#00695c" text-anchor="middle" font-weight="600">qui ets?</text>
+<circle cx="378" cy="230" r="13" fill="#00695c"/>
+<text x="378" y="235" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<polyline points="402,272 676,272" fill="none" stroke="#00695c" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="479.0" y="259.95" width="120" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="539.0" y="275.55" font-size="13" fill="#00695c" text-anchor="middle" font-weight="600">Access-Request</text>
+<circle cx="422" cy="272" r="13" fill="#00695c"/>
+<text x="422" y="277" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<polyline points="678,360 404,360" fill="none" stroke="#6a3d9a" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f6a3d9a)"/>
+<rect x="448.0" y="347.95" width="186" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#6a3d9a" stroke-width="1.2"/>
+<text x="541.0" y="363.55" font-size="13" fill="#6a3d9a" text-anchor="middle" font-weight="600">Access-Accept · VLAN 20</text>
+<circle cx="658" cy="360" r="13" fill="#6a3d9a"/>
+<text x="658" y="365" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<polyline points="398,402 124,402" fill="none" stroke="#00695c" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="168.0" y="389.95" width="186" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="261.0" y="405.55" font-size="13" fill="#00695c" text-anchor="middle" font-weight="600">port obert a la VLAN 20</text>
+<circle cx="378" cy="402" r="13" fill="#00695c"/>
+<text x="378" y="407" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<rect x="122" y="300" width="556" height="30" rx="15" fill="#fdeedd" stroke="#a34700" stroke-width="2"/>
+<circle cx="146" cy="315" r="13" fill="#a34700"/>
+<text x="146" y="320" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="410" y="320" font-size="14" fill="#a34700" text-anchor="middle" font-weight="600">túnel TLS: l&#x27;equip comprova el certificat del servidor abans de dir res</text>
+<rect x="28" y="440" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="464" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Fins al pas 6, pel port només passa EAPOL. El commutador no veu mai la contrasenya.</text>
+<text x="44" y="486" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Si l&#x27;equip no comprova el certificat, un punt d&#x27;accés fals pot capturar les credencials.</text>
+</svg>
