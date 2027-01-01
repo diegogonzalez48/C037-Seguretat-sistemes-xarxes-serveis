@@ -92,13 +92,7 @@ Afegeix `auth required pam_google_authenticator.so` a `/etc/pam.d/sshd`, genera 
 
 Tots els serveis del curs (web, correu, FTPS, RADIUS, VPN, VoIP) faran servir certificats d'una CA pròpia.
 
-```text
-CA arrel (fora de línia, 10 anys)
-   └── CA intermèdia "empresa.lab" (en línia, 3 anys)
-          ├── www.empresa.lab        (servidor, 1 any)
-          ├── mail.empresa.lab
-          └── radius.empresa.lab
-```
+[![La CA arrel signa la intermèdia, i la intermèdia els certificats de www, mail i radius](assets/images/cadena-certificats.svg){ width="800" loading=lazy }](assets/images/cadena-certificats.svg)
 
 ```bash
 # Amb step-ca (alternativa: easy-rsa)

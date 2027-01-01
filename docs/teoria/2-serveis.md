@@ -202,6 +202,8 @@ L'SMTP tampoc no comprova qui envia: l'adreça del remitent es pot escriure lliu
 
 ### Els tres registres
 
+[![SPF mira d'on ve, DKIM si està sencer i DMARC si coincideix amb el remitent que es veu](../assets/images/spf-dkim-dmarc.svg){ width="800" loading=lazy }](../assets/images/spf-dkim-dmarc.svg)
+
 | | Què diu | On és | Què comprova |
 | --- | --- | --- | --- |
 | **SPF** | Quins servidors poden enviar en nom del domini | TXT del domini | Adreça IP de qui es connecta |

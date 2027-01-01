@@ -67,13 +67,7 @@ La capa 2 confia en tothom: ARP, DHCP i STP no autentiquen ningú. Un equip conn
 
 ### Com encaixen les defenses
 
-```text
-DHCP snooping ──► taula de vincles (IP, MAC, port, VLAN)
-                        │
-            ┌───────────┴───────────┐
-           DAI               IP Source Guard
-     (comprova ARP)          (comprova IP)
-```
+[![La taula de vincles alimenta DHCP snooping, DAI i IP Source Guard, i cada un atura un atac](../assets/images/dhcp-snooping.svg){ width="800" loading=lazy }](../assets/images/dhcp-snooping.svg)
 
 **DHCP snooping** és la base: divideix els ports en **de confiança** (cap al servidor) i **no de confiança** (usuaris), i apunta qui té cada adreça. Els equips amb IP fixa no surten a la taula i s'hi han d'afegir a mà.
 

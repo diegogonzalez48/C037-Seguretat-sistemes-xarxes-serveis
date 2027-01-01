@@ -5,25 +5,28 @@
 C037 treballa sobre la **infraestructura real de l'organització simulada**: la xarxa de 0370, els servidors de
 0374 i els serveis de 0375. No és un laboratori a part: el que assegures aquí és el que C038 atacarà després.
 
-```text
-                 Internet (simulat)
-                       │
-               ┌───────┴────────┐
-               │ OPNsense 26.7  │  Suricata 8 (IPS) · WireGuard · IPsec        (A6)
-               └───┬────────┬───┘
-         DMZ 10.10.30.0/24  │  LAN
-        www · mail · pbx    │
-                       ┌────┴─────┐
-                       │ r1 1941  │  AAA · ACL · uRPF · OSPF autenticat          (A6)
-                       └────┬─────┘
-                       ┌────┴─────┐
-                       │ sw1 2960 │  port-security · DHCP snooping · DAI · 802.1X (A4)
-                       └┬───┬───┬─┘
-      Servidors 10.10.10.0/24   Usuaris 10.10.20.0/24   IoT 10.10.40.0/24
-      ns1 · dc01 · radius       PC · telèfons (VLAN veu)  DIR-882 OpenWrt · MQTT (A2)
-                                  │
-                         Aironet 1830i / WLC · WPA3                          (A4)
-```
+[![OPNsense, encaminador, commutador i les xarxes, amb l'activitat que protegeix cada punt](assets/images/laboratori-c037.svg){ width="800" loading=lazy }](assets/images/laboratori-c037.svg)
+
+??? note "El mateix esquema, amb tots els detalls"
+    ```text
+                     Internet (simulat)
+                           │
+                   ┌───────┴────────┐
+                   │ OPNsense 26.7  │  Suricata 8 (IPS) · WireGuard · IPsec        (A6)
+                   └───┬────────┬───┘
+             DMZ 10.10.30.0/24  │  LAN
+            www · mail · pbx    │
+                           ┌────┴─────┐
+                           │ r1 1941  │  AAA · ACL · uRPF · OSPF autenticat          (A6)
+                           └────┬─────┘
+                           ┌────┴─────┐
+                           │ sw1 2960 │  port-security · DHCP snooping · DAI · 802.1X (A4)
+                           └┬───┬───┬─┘
+          Servidors 10.10.10.0/24   Usuaris 10.10.20.0/24   IoT 10.10.40.0/24
+          ns1 · dc01 · radius       PC · telèfons (VLAN veu)  DIR-882 OpenWrt · MQTT (A2)
+                                      │
+                             Aironet 1830i / WLC · WPA3                          (A4)
+    ```
 
 | Equip o servei | Mòdul que el desplega | Activitat de C037 que l'assegura |
 | --- | --- | --- |

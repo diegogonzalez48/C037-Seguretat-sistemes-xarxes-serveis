@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Per què el navegador es refia d&#x27;un certificat</title>
+<desc id="d">La CA arrel, guardada fora de línia, signa la intermèdia. La intermèdia signa els certificats dels servidors. El client només té instal·lada l&#x27;arrel i comprova les signatures de baix a dalt.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker><marker id="f0b57a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b57a4"/></marker></defs>
+<rect x="1" y="1" width="798" height="418" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Per què el navegador es refia d&#x27;un certificat</text>
+<rect x="110.0" y="67.0" width="300" height="62" rx="9" fill="#b3261e" stroke="#b3261e" stroke-width="1.8"/>
+<text x="260" y="94.25" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">CA arrel</text>
+<text x="260" y="113.25" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">fora de línia · 10 anys</text>
+<rect x="110.0" y="167.0" width="300" height="62" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<text x="260" y="194.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">CA intermèdia</text>
+<text x="260" y="213.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">en línia · 3 anys</text>
+<polyline points="260,131 260,164" fill="none" stroke="#17313a" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<text x="272" y="153" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">signa</text>
+<polyline points="260,231 260,248 110,248 110,266" fill="none" stroke="#17313a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="41.0" y="269.0" width="138" height="54" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="110" y="292.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">www</text>
+<text x="110" y="311.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">empresa.lab · 1 any</text>
+<polyline points="260,231 260,248 260,248 260,266" fill="none" stroke="#17313a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="191.0" y="269.0" width="138" height="54" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="260" y="292.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">mail</text>
+<text x="260" y="311.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">empresa.lab · 1 any</text>
+<polyline points="260,231 260,248 410,248 410,266" fill="none" stroke="#17313a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="341.0" y="269.0" width="138" height="54" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="410" y="292.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">radius</text>
+<text x="410" y="311.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">empresa.lab · 1 any</text>
+<rect x="600" y="93" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="604" y="97" width="32" height="19" fill="#fff"/><path d="M616 120h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="620" y="154" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">Client</text>
+<text x="620" y="173" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">només té l&#x27;arrel</text>
+<polyline points="590,98 414,98" fill="none" stroke="#0b57a4" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#f0b57a4)"/>
+<circle cx="530" cy="212" r="13" fill="#0b57a4"/>
+<text x="530" y="217" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="552" y="217" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">El nom és el que volia?</text>
+<circle cx="530" cy="244" r="13" fill="#0b57a4"/>
+<text x="530" y="249" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="552" y="249" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">No ha caducat?</text>
+<circle cx="530" cy="276" r="13" fill="#0b57a4"/>
+<text x="530" y="281" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="552" y="281" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Cada signatura és bona?</text>
+<circle cx="530" cy="308" r="13" fill="#0b57a4"/>
+<text x="530" y="313" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="552" y="313" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Acaba en una arrel meva?</text>
+<rect x="28" y="340" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="364" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Si es compromet la intermèdia, es revoca i se&#x27;n fa una altra: l&#x27;arrel, guardada apagada, continua valent.</text>
+<text x="44" y="386" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Al servidor s&#x27;hi instal·la el certificat i la intermèdia. Si falta la segona, alguns clients donen error.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Què es protegeix a cada punt de la xarxa</title>
+<desc id="d">D&#x27;internet a dins: OPNsense amb IPS i VPN, la DMZ amb els serveis públics, l&#x27;encaminador r1, el commutador sw1 i tres xarxes de servidors, usuaris i IoT.</desc>
+<defs><marker id="fa34700" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a34700"/></marker></defs>
+<rect x="1" y="1" width="798" height="538" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Què es protegeix a cada punt de la xarxa</text>
+<path d="M166 110a15 15 0 0 1 1-30a22 22 0 0 1 41-6a17 17 0 0 1 25 14a11 11 0 0 1 1 22z" fill="#f1f5f6" stroke="#48606a" stroke-width="2.2"/>
+<text x="198" y="98" font-size="13" fill="#17313a" text-anchor="middle" font-weight="600">Internet</text>
+<polyline points="200,114 200,140" fill="none" stroke="#17313a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="191" y="141" width="18" height="54" rx="2" fill="#ffffff" stroke="#b3261e" stroke-width="2"/>
+<path d="M191 154h18M191 168h18M191 182h18M200 141v13M196 154v14M204 168v14M200 182v13" stroke="#b3261e" stroke-width="1.8"/>
+<text x="250" y="164" font-size="16" fill="#b3261e" text-anchor="start" font-weight="700">OPNsense</text>
+<text x="250" y="184" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">IPS Suricata · WireGuard · IPsec</text>
+<rect x="48.0" y="156.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#b3261e" stroke-width="1.2"/>
+<text x="64" y="172.9" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="600">A6</text>
+<circle cx="200" cy="258" r="27" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M183 253h12m-5-5l5 5l-5 5M217 263h-12m5-5l-5 5l5 5"/><path d="M205 252v-11m-5 5l5-5l5 5M195 264v11m-5-5l5 5l5-5"/></g>
+<text x="250" y="254" font-size="16" fill="#00695c" text-anchor="start" font-weight="700">r1 · Cisco 1941</text>
+<text x="250" y="274" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">AAA · ACL · uRPF · OSPF autenticat</text>
+<rect x="48.0" y="246.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="64" y="262.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">A6</text>
+<rect x="162" y="329" width="76" height="38" rx="6" fill="#00695c"/><g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M178 342h42m-6-5l6 5l-6 5M222 355h-42m6-5l-6 5l6 5"/></g>
+<text x="250" y="344" font-size="16" fill="#00695c" text-anchor="start" font-weight="700">sw1 · Cisco 2960</text>
+<text x="250" y="364" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">seguretat de port · DHCP snooping · DAI · 802.1X</text>
+<rect x="48.0" y="336.1" width="32" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="64" y="352.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">A4</text>
+<polyline points="200,197 200,229" fill="none" stroke="#17313a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="200,287 200,327" fill="none" stroke="#17313a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="552" y="128" width="220" height="84" rx="12" fill="#fdeedd" stroke="#a34700" stroke-width="1.6"/>
+<text x="566" y="151" font-size="15" fill="#a34700" text-anchor="start" font-weight="700">DMZ · 10.10.30.0/24</text>
+<text x="566" y="178" font-size="14" fill="#17313a" text-anchor="start" font-weight="600">www · mail · pbx</text>
+<text x="566" y="198" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">A3, A5, A7 i A8</text>
+<polyline points="213,148 548,148" fill="none" stroke="#a34700" stroke-width="3" stroke-linejoin="round" marker-end="url(#fa34700)" marker-start="url(#fa34700)"/>
+<polyline points="200,368 200,388 148,388 148,408" fill="none" stroke="#48606a" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="28" y="410" width="240" height="104" rx="12" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<text x="42" y="433" font-size="15" fill="#0b57a4" text-anchor="start" font-weight="700">Servidors</text>
+<text x="42" y="454" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">10.10.10.0/24</text>
+<text x="42" y="476" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">ns1 · dc01 · radius</text>
+<rect x="196.0" y="484.95" width="64" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="228" y="500.55" font-size="13" fill="#0b57a4" text-anchor="middle" font-weight="600">A1 i A3</text>
+<polyline points="200,368 200,388 400,388 400,408" fill="none" stroke="#48606a" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="280" y="410" width="240" height="104" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="294" y="433" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Usuaris i Wi-Fi</text>
+<text x="294" y="454" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">10.10.20.0/24</text>
+<text x="294" y="476" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">PC · telèfons · Aironet 1830i</text>
+<rect x="448.0" y="484.95" width="64" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="480" y="500.55" font-size="13" fill="#00695c" text-anchor="middle" font-weight="600">A4 i A8</text>
+<polyline points="200,368 200,388 652,388 652,408" fill="none" stroke="#48606a" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="532" y="410" width="240" height="104" rx="12" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.6"/>
+<text x="546" y="433" font-size="15" fill="#6a3d9a" text-anchor="start" font-weight="700">IoT</text>
+<text x="546" y="454" font-size="14" fill="#17313a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">10.10.40.0/24</text>
+<text x="546" y="476" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">OpenWrt · MQTT</text>
+<rect x="700.0" y="484.95" width="64" height="22.099999999999998" rx="6" fill="#ffffff" stroke="#6a3d9a" stroke-width="1.2"/>
+<text x="732" y="500.55" font-size="13" fill="#6a3d9a" text-anchor="middle" font-weight="600">A2</text>
+</svg>
